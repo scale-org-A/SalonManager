@@ -1,0 +1,83 @@
+spring:
+    application:
+        name: SalonManagerApplication
+    datasource:
+        url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/salon_db}
+        username: ${DATABASE_USERNAME:postgres}
+        password: ${DATABASE_PASSWORD:postgres}
+        driver-class-name: org.postgresql.Driver
+    jpa:
+        database-platform: org.hibernate.dialect.PostgreSQLDialect
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                format_sql: true
+                jdbc:
+                    lob:
+                        non_contextual_creation: true
+        defer-datasource-initialization: true
+    sql:
+        init:
+            mode: always
+    data:
+        web:
+            pageable:
+                default-page-size: 20
+                max-page-size: 100
+                one-indexed-parameters: false
+    thymeleaf:
+        prefix: classpath:/templates/
+        suffix: .html
+        mode: HTML
+        encoding: UTF-8
+        cache: false
+    servlet:
+        multipart:
+            max-file-size: 5MB
+            max-request-size: 10MB
+server:
+    port: 8080
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health,info
+            base-path: /actuator
+    endpoint:
+        health:
+            show-details: when-authorized
+    health:
+        defaults:
+            enabled: true
+
+salon:
+    name: Rosé Lab
+    address: ul. Kwiatowa 12, Warszawa
+    phone: "+48 123 456 789"
+    email: kontakt@salon.pl
+    opening-time: "09:00"
+    closing-time: "17:00"
+    slot-duration-minutes: 15
+
+logging:
+    level:
+        org.hibernate.SQL: DEBUG
+        org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+springdoc:
+    api-docs:
+        path: /v3/api-docs
+    swagger-ui:
+        path: /swagger-ui.html
+        enabled: true
+        urls:
+            - name: Salon Manager API
+              url: /v3/api-docs
+        disable-swagger-default-url: true
+
+app:
+    upload:
+        dir: ./uploads
+        allowed-extensions: jpg,jpeg,png,gif
